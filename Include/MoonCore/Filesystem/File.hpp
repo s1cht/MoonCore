@@ -1,8 +1,8 @@
 #pragma once
 #include "MoonCore/Core.hpp"
 #include "MoonCore/Clock/Time.hpp"
-#include "MoonCore/Containers/String.hpp"
 #include "MoonCore/Memory/Byte.hpp"
+#include "MoonCore/Filesystem/Path.hpp"
 
 namespace MC::Filesystem
 {
@@ -69,7 +69,7 @@ namespace MC::Filesystem
             virtual Enums::OperationError GetFileLastError() const noexcept = 0;
 
         public:
-            static Memory::Scope<FileBase> Create(const MC::StringView& path, Enums::ReadMode readMode) noexcept;
+            static Memory::Scope<FileBase> Create(const MC::Filesystem::Path& path, Enums::ReadMode readMode) noexcept;
         };
     }
 
@@ -77,7 +77,7 @@ namespace MC::Filesystem
     {
     public:
         File() noexcept;
-        explicit File(const MC::StringView& path, 
+        explicit File(const MC::Filesystem::Path& path,
             Enums::ReadMode readMode = Enums::ReadMode::ReadAndWrite) noexcept;
         File(const File&) = delete;
         File(File&&) noexcept = default;
