@@ -175,6 +175,12 @@ namespace MC
          */
         void Pop() noexcept { m_Container.PopFront(); }
 
+        /**
+         * @brief Reserves requested amount of elements in the queue.
+         * @param size Element amount
+         */
+        void Reserve(usize size) noexcept { m_Container.Reserve(); }
+
     private:
         ContainerType m_Container; ///< Underlying container storage.
     };

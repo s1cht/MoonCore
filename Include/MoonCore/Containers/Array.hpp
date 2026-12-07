@@ -524,7 +524,12 @@ namespace MC
 		 * @return Reference to the newly constructed element.
 		 * @note Amortized O(1) time complexity.
 		 */
-		template<typename... ArgTypes> RefType EmplaceBack(ArgTypes&&... args) noexcept { return PEmplaceBack(Forward<ArgTypes>(args)...); }
+		template<typename... ArgTypes> 
+	        requires Concept::HasContructor<ValueType, ArgTypes...> 
+	    RefType EmplaceBack(ArgTypes&&... args) noexcept
+		{
+		    return PEmplaceBack(Forward<ArgTypes>(args)...);
+		}
 
 		/**
 		 * @brief Erases the element pointed to by @p it.

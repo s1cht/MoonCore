@@ -3,7 +3,6 @@
 
 namespace MC::Utility
 {
-    // TODO: Write a proper Int128
     struct alignas(16) Int128
     {
     public:
@@ -16,6 +15,10 @@ namespace MC::Utility
     public:
         Int128& operator=(const Int128&) noexcept = default;
         Int128& operator=(Int128&&) noexcept = default;
+        
+    public:
+        constexpr bool operator==(const Int128& other) const { return High == other.High && Low == other.Low; }
+
     public:
         u64 High;
         u64 Low;

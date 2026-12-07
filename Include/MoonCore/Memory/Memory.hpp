@@ -48,6 +48,11 @@ namespace MC::Memory
 
 	inline static constexpr usize DefaultAlignment = alignof(MaxAlignT);
 
+	static constexpr usize Aligned(usize size, usize alignment = DefaultAlignment) noexcept
+	{
+	    return (size + alignment - 1) & ~(alignment - 1);
+	}
+
 	enum class MemoryState : u8
 	{
 	    Default = 0,

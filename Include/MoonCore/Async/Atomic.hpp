@@ -4,7 +4,8 @@
 
 namespace MC::Async
 {
-    template <typename T> using Atomic = std::atomic<T>;
+	template<typename T>
+	class Atomic : public std::atomic<T> {};
 
 	typedef Atomic<bool>   AtomicBool;
 	typedef Atomic<char7>  AtomicChar7;

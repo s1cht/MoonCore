@@ -1,7 +1,5 @@
 #include "Memory/Allocators/Index/FreeListAllocator.hpp"
 
-#include "Logging/Logger.hpp"
-
 namespace MC::Memory
 {
     FreeListAllocator::FreeListAllocator(usize maxSize) noexcept

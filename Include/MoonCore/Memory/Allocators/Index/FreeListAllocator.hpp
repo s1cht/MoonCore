@@ -20,9 +20,11 @@ namespace MC::Memory
     public:
         bool HasSpaceFor(usize indexCount) const noexcept { return m_FreeListBySize.LowerBound(indexCount) != m_FreeListBySize.End(); }
         usize FreeIndexCount() const noexcept { return m_FreeIndexCount; }
-        IndexAllocation Allocate(usize indices) noexcept;
+        IndexAllocation Allocate(usize indices = 1) noexcept;
         void Free(const IndexAllocation& allocation) noexcept;
         void Resize(usize newMaxSize) noexcept;
+
+        IndexAllocation FormatInvalidAllocation() const noexcept;
 
     private:
         void AddNewBlock(usize offset, usize indexCount) noexcept;

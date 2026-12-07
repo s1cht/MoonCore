@@ -442,6 +442,15 @@ namespace MC
 		return static_cast<RemoveReference<T>&&>(arg);
 	}
 
+	template <typename T, typename U = T>
+	constexpr T Exchange(T& value, U&& newValue) 
+        noexcept(IsNothrowMoveConstructible<T> && IsNothrowAssignable<T&, U>)
+	{
+		T temp = Move(value);
+		value  = Move(newValue);
+		return temp;
+	}
+
 	template<typename A>
 	constexpr void Swap(A& left, A& right) 
         noexcept(IsNothrowAssignable<AddLValueReference<A>, AddRValueReference<A>>)

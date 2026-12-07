@@ -26,7 +26,7 @@ namespace MC::Memory
     struct AllocationBase
     {
         constexpr AllocationBase() noexcept = default;
-        AllocationBase(usize allocationID, usize generation, void* allocator) noexcept 
+        AllocationBase(usize allocationID, usize generation, const void* const allocator) noexcept
             : AllocationID(allocationID), Generation(generation), Allocator(MakeAnAllocatorSignature(allocator)) {}
         AllocationBase(const AllocationBase&) = delete;
         AllocationBase(AllocationBase&&) noexcept = default;
@@ -38,7 +38,7 @@ namespace MC::Memory
         usize Generation   = 0xFFFFFFFFFFFFFFFF;
         uptr Allocator     = 0xFFFFFFFFFFFFFFFF;
     
-        static uptr MakeAnAllocatorSignature(void* allocatorAddress) noexcept { return reinterpret_cast<uptr>(allocatorAddress); }
+        static uptr MakeAnAllocatorSignature(const void* const allocatorAddress) noexcept { return reinterpret_cast<uptr>(allocatorAddress); }
     };
     
     struct IndexAllocation : AllocationBase
